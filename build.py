@@ -110,11 +110,16 @@ T = {
 
 FEATURES = [
   # (image, alt, EN title, EN text, TR title, TR text)
-  ("shot-console.jpg", "Rigo console view with three consoles connected",
+  ("shot-console.jpg", "Rigo console view with four consoles connected",
    "One surface for every console",
-   "Faders, mute, gate, compressor, EQ and insert status for every channel, with Input, Aux, Bus, Matrix and DCA layers. Connect several consoles at once and switch between them with one tap. Write mode decides when changes go to the desk, so you can prepare a show without touching the live mix.",
+   "Faders, mute, gate, compressor, EQ and insert status for every channel, with Input, Aux, Bus, Matrix and DCA layers. Connect several consoles at once and switch between them with one tap. Write mode decides when changes go to the desk: the red REC button in the header turns it on and off, so you can prepare a show without touching the live mix.",
    "Her konsol için tek yüzey",
-   "Her kanal için fader, mute, gate, kompresör, EQ ve insert durumu; Input, Aux, Bus, Matrix ve DCA katmanları. Aynı anda birden fazla konsola bağlanın, tek dokunuşla aralarında geçin. Değişikliklerin masaya ne zaman gideceğine Write modu karar verir; canlı mikse dokunmadan şov hazırlayabilirsiniz."),
+   "Her kanal için fader, mute, gate, kompresör, EQ ve insert durumu; Input, Aux, Bus, Matrix ve DCA katmanları. Aynı anda birden fazla konsola bağlanın, tek dokunuşla aralarında geçin. Değişikliklerin masaya ne zaman gideceğine Write modu karar verir; üst paneldeki kırmızı REC tuşu onu açıp kapatır, böylece canlı mikse dokunmadan şov hazırlayabilirsiniz."),
+  ("shot-compeq.jpg", "Rigo channel processing with gate, compressor and EQ",
+   "Gate, compressor and EQ on every channel",
+   "Open a channel to see its preamp, gate, compressor and 4-band parametric EQ, each with a live curve. Rigo Smart suggests a starting EQ and compression for the instrument on that channel, and one button applies it. When a value moves, it moves on the console, the computer and the phone together.",
+   "Her kanalda gate, kompresör ve EQ",
+   "Bir kanalı açın: preamp, gate, kompresör ve 4 bantlı parametrik EQ canlı eğrileriyle karşınızda. Rigo Smart, o kanaldaki enstrüman için başlangıç EQ ve kompresyon ayarı önerir, tek tuşla uygulanır. Bir değer değiştiğinde konsolda, bilgisayarda ve telefonda birlikte değişir."),
   ("shot-align.jpg", "Rigo delay tower alignment panel",
    "Delay tower alignment",
    "Enter the distance to the tower and the air temperature. Rigo computes the speed of sound, adds a Haas offset and writes the delay to the chosen output: Out 1-16 on X32, Matrix or Main on WING, Matrix on Yamaha.",
@@ -145,11 +150,11 @@ FEATURES = [
    "Give signal to each microphone in turn. Rigo marks the live channel, holds the peak, flags clipping or weak signals and suggests trim for a −12 dBFS peak. Apply all suggested trims with one button.",
    "Dakikalar içinde line check",
    "Her mikrofona sırayla sinyal verin. Rigo canlı kanalı işaretler, tepe değeri tutar, clip veya zayıf sinyali bildirir ve −12 dBFS tepe için trim önerir. Tüm önerileri tek tuşla uygulayın."),
-  ("shot-diagnose.jpg", "Rigo system health and diagnose panel",
+  ("shot-diagnose.jpg", "Rigo system health panel with a beating heart",
    "System health at a glance",
-   "Diagnose reads the whole console and reports what needs a look: a tower output that is named but muted, several outputs sharing one delay, and other set-up mistakes, summed up in one calm health score.",
+   "Diagnose reads the whole console and reports what needs a look: a tower output that is named but muted, several outputs sharing one delay, and other set-up mistakes, summed up in one health score. A heart beats in the middle of it: as the score drops, it beats faster and turns red.",
    "Sistem sağlığı tek bakışta",
-   "Diagnose tüm konsolu okur ve bakılması gerekenleri bildirir: isimli ama mute bir kule çıkışı, aynı gecikmeyi paylaşan çıkışlar ve diğer kurulum hataları; hepsi tek bir sakin sağlık puanında."),
+   "Diagnose tüm konsolu okur ve bakılması gerekenleri bildirir: isimli ama mute bir kule çıkışı, aynı gecikmeyi paylaşan çıkışlar ve diğer kurulum hataları; hepsi tek bir sağlık puanında. Ortasında bir kalp atar: puan düştükçe atışı hızlanır ve kırmızıya döner."),
 ]
 
 MORE = {
@@ -180,7 +185,7 @@ DOWNLOADS = [
    "macOS", "Zip'i açın, Rigo'yu Uygulamalar'a sürükleyin. İlk açılışta: Rigo'ya sağ tık, Aç."),
   ("win", "Rigo-Setup.exe", "35.5 MB", "Windows installer", "Double-click and Rigo opens when setup is done. Everything it needs is included.",
    "Windows kurulum", "Çift tıklayın; kurulum bitince Rigo açılır. Gereken her şey içindedir."),
-  ("winp", "Rigo-Portable.zip", "38 MB", "Windows portable", "No installation and no admin rights. Unzip and start Rigo.exe.",
+  ("winp", "Rigo-Portable.zip", "39.9 MB", "Windows portable", "No installation and no admin rights. Unzip and start Rigo.exe.",
    "Windows taşınabilir", "Kurulum ve yönetici hakkı gerekmez. Zip'i açıp Rigo.exe'yi çalıştırın."),
   ("apk", "Google Play", "", "Android app", "Remote screen for your phone or tablet. Join the Google Play test, install Rigo and enter the address Rigo shows.",
    "Android uygulaması", "Telefon veya tablet için uzaktan ekran. Google Play testine katılın, Rigo'yu kurun ve Rigo'nun gösterdiği adresi girin."),
@@ -222,12 +227,12 @@ def mobile(L):
     return f"""<section class="sec mobile"><div class="wrap">
   <div class="mhead"><p class="kicker">iPad · iPhone · Android</p>
   <h2 class="big">{'The mixer in your hand' if en else 'Mikser elinizde'}</h2>
-  <p>{'Keep the computer at front of house and walk the room with a phone or tablet. Scan the QR code on the same Wi-Fi and the full Rigo surface opens: channels, alignment, feedback and the complete menu. The session is protected with a PIN.' if en else 'Bilgisayar FOH’ta kalır, siz elinizde telefon veya tabletle salonu dolaşırsınız. Aynı Wi-Fi’da QR kodu okutun, Rigo’nun tüm yüzeyi açılır: kanallar, hizalama, feedback ve tüm menü. Oturum PIN ile korunur.'}</p></div>
+  <p>{'Keep the computer at front of house and walk the room with a phone or tablet. Scan the QR code on the same Wi-Fi and the full Rigo surface opens: channels, compressor and EQ, alignment, system health and the complete menu. The session is protected with a PIN.' if en else 'Bilgisayar FOH’ta kalır, siz elinizde telefon veya tabletle salonu dolaşırsınız. Aynı Wi-Fi’da QR kodu okutun, Rigo’nun tüm yüzeyi açılır: kanallar, kompresör ve EQ, hizalama, sistem sağlığı ve tüm menü. Oturum PIN ile korunur.'}</p></div>
   <div class="phones">
    {phone('m-console.jpg', 'Rigo on Android: console', 'Console' if en else 'Konsol')}
+   {phone('m-comp.jpg', 'Rigo on Android: compressor', 'Compressor' if en else 'Kompresör')}
    {phone('m-align.jpg', 'Rigo on Android: delay alignment', 'Align' if en else 'Hizalama')}
-   {phone('m-feedback.jpg', 'Rigo on Android: feedback', 'Feedback')}
-   {phone('m-menu.jpg', 'Rigo on Android: menu', 'Menu' if en else 'Menü')}
+   {phone('m-diagnose.jpg', 'Rigo on Android: system health', 'System health' if en else 'Sistem sağlığı')}
   </div>
 </div></section>"""
 
@@ -493,7 +498,7 @@ def page(L, key, title, body):
 <meta name="description" content="{html.escape(T[L]['desc'])}">
 <meta property="og:title" content="Rigo Smart Sound Engineer">
 <meta property="og:description" content="{html.escape(T[L]['desc'])}">
-<meta property="og:image" content="https://rigosmart.github.io/shot-console.jpg">
+<meta property="og:image" content="https://www.rigosmart.com/shot-console.jpg">
 <link rel="alternate" hreflang="{'tr' if en else 'en'}" href="{other}">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css?v=7">
