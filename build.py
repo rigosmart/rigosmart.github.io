@@ -2,7 +2,7 @@
 """Builds the static Rigo site (English pages as name.html, Turkish as name-tr.html, all in one folder).
 Edit the text below, then run:  python3 build.py
 No dependencies. All files are flat (no subfolders) so they can be uploaded to GitHub in one go."""
-import html, os
+import html, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DEV = "Halil Altıkanat"
@@ -13,6 +13,68 @@ REL = REPO + "/releases/latest"
 DL = REL + "/download/"
 PLAY_TEST = "https://play.google.com/apps/internaltest/4700717307950098555"
 CHANNEL = "https://www.youtube.com/@RIGOSMART"
+SITE = "https://www.rigosmart.com"   # canonical address (https + www); used for canonical, hreflang, sitemap
+UPDATED = "2026-12-18"               # lastmod date written into sitemap.xml
+
+# One description per page (Google shows it under the title in search results).
+DESC = {
+ "index":    {"en": "Rigo Smart Sound Engineer controls digital mixing consoles from Mac, Windows, iPad and Android: delay tower alignment, feedback suppression, automix, line check and Smart StageMix.",
+              "tr": "Rigo Smart Sound Engineer, dijital mikser konsollarını Mac, Windows, iPad ve Android'den yönetir: delay kulesi hizalama, feedback kesme, otomiks, line check ve Smart StageMix."},
+ "features": {"en": "Rigo features for live sound: delay tower alignment, automatic feedback notches, gate, compressor and EQ per channel, automix, line check, system health and remote control from a phone.",
+              "tr": "Canlı ses için Rigo özellikleri: delay kulesi hizalama, otomatik feedback notch, kanal başına gate, kompresör ve EQ, otomiks, line check, sistem sağlığı ve telefondan uzaktan kontrol."},
+ "consoles": {"en": "Mixing consoles supported by Rigo: Behringer X32 and WING, Midas M32, X Air, Yamaha DM7 and CL series, HM Audio DM. See what each console can do in Rigo.",
+              "tr": "Rigo'nun desteklediği mikser konsolları: Behringer X32 ve WING, Midas M32, X Air, Yamaha DM7 ve CL serisi, HM Audio DM. Her konsolda Rigo ile neler yapılabildiğini görün."},
+ "download": {"en": "Download Rigo Smart Sound Engineer for macOS and Windows (installer or portable), get the Android app on Google Play, and use iPad or iPhone as a remote screen. PDF manuals included.",
+              "tr": "Rigo Smart Sound Engineer'ı macOS ve Windows (kurulum ya da taşınabilir) için indirin, Android uygulamasını Google Play'den alın, iPad veya iPhone'u uzak ekran olarak kullanın. PDF kılavuzlar dahil."},
+ "videos":   {"en": "Rigo Smart Sound Engineer overview videos in English, Turkish and Chinese: smart mixer control, delay alignment and automix for live sound.",
+              "tr": "İngilizce, Türkçe ve Çince Rigo Smart Sound Engineer tanıtım videoları: canlı ses için akıllı mikser kontrolü, delay hizalama ve otomiks."},
+ "manual":   {"en": "Rigo user manual: connect a digital console, align delay towers, suppress feedback, run automix and line check, and control the mix from a phone or tablet.",
+              "tr": "Rigo kullanım kılavuzu: dijital konsolu bağlama, delay kulelerini hizalama, feedback kesme, otomiks ve line check, telefon ya da tabletten miks kontrolü."},
+ "support":  {"en": "Rigo Smart Sound Engineer support: answers to common questions about consoles, networks and demo mode, and how to reach us about a console or a feature.",
+              "tr": "Rigo Smart Sound Engineer destek: konsollar, ağ ve demo modu hakkında sık sorulan sorular, bir konsol ya da özellik için bize nasıl ulaşılır."},
+ "privacy":  {"en": "Rigo Smart Sound Engineer privacy policy: no user accounts, no analytics tools, what stays on your device and how Google AdMob ads work in the free Android version.",
+              "tr": "Rigo Smart Sound Engineer gizlilik politikası: kullanıcı hesabı ve analiz aracı yok; cihazınızda kalan veriler ve ücretsiz Android sürümündeki Google AdMob reklamları."},
+ "terms":    {"en": "Terms of use for Rigo Smart Sound Engineer, the live sound console control software for Mac, Windows and Android.",
+              "tr": "Mac, Windows ve Android için canlı ses konsol kontrol yazılımı Rigo Smart Sound Engineer'ın kullanım şartları."},
+}
+
+def page_url(L, key):
+    """Absolute canonical URL of a page. The English home page is the site root."""
+    if key == "index" and L == "en":
+        return SITE + "/"
+    return f"{SITE}/{key}.html" if L == "en" else f"{SITE}/{key}-tr.html"
+
+def seo_head(L, key, title):
+    """Canonical, hreflang, Open Graph and structured data shared by every page (terms pages too)."""
+    d = html.escape(DESC.get(key, DESC["index"])[L])
+    t = html.escape(title)
+    en_u, tr_u = page_url("en", key), page_url("tr", key)
+    out = [f'<meta name="description" content="{d}">',
+           '<meta name="robots" content="index,follow">',
+           f'<link rel="canonical" href="{page_url(L, key)}">',
+           f'<link rel="alternate" hreflang="en" href="{en_u}">',
+           f'<link rel="alternate" hreflang="tr" href="{tr_u}">',
+           f'<link rel="alternate" hreflang="x-default" href="{en_u}">',
+           '<meta property="og:type" content="website">',
+           '<meta property="og:site_name" content="Rigo Smart Sound Engineer">',
+           f'<meta property="og:title" content="{t}">',
+           f'<meta property="og:description" content="{d}">',
+           f'<meta property="og:url" content="{page_url(L, key)}">',
+           f'<meta property="og:image" content="{SITE}/shot-console.jpg">',
+           f'<meta property="og:locale" content="{"en_US" if L == "en" else "tr_TR"}">',
+           '<meta name="twitter:card" content="summary_large_image">']
+    if key == "index":
+        import json
+        ld = {"@context": "https://schema.org", "@type": "SoftwareApplication",
+              "name": "Rigo Smart Sound Engineer", "url": page_url(L, key),
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "macOS, Windows, Android",
+              "description": DESC["index"][L], "image": f"{SITE}/shot-console.jpg",
+              "inLanguage": L, "softwareVersion": VERSION,
+              "author": {"@type": "Person", "name": DEV},
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+        out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
+    return "\n".join(out)
 
 NAV = [("index", {"en": "Overview", "tr": "Genel bakış"}),
        ("features", {"en": "Features", "tr": "Özellikler"}),
@@ -495,11 +557,7 @@ def page(L, key, title, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{html.escape(T[L]['desc'])}">
-<meta property="og:title" content="Rigo Smart Sound Engineer">
-<meta property="og:description" content="{html.escape(T[L]['desc'])}">
-<meta property="og:image" content="https://www.rigosmart.com/shot-console.jpg">
-<link rel="alternate" hreflang="{'tr' if en else 'en'}" href="{other}">
+{seo_head(L, key, title)}
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css?v=7">
 </head>
@@ -526,6 +584,30 @@ def main():
         for key, (title, body) in pages(L).items():
             with open(os.path.join(ROOT, fn(L, key)), "w", encoding="utf-8") as f:
                 f.write(page(L, key, title, body))
+    # terms*.html are written by hand: only their <head> SEO tags are refreshed here.
+    head_re = re.compile(r'<meta name="description".*?(?=<link rel="icon")', re.S)
+    for L in ("en", "tr"):
+        path = os.path.join(ROOT, fn(L, "terms"))
+        if os.path.exists(path):
+            src = open(path, encoding="utf-8").read()
+            title = re.search(r"<title>(.*?)</title>", src).group(1)
+            src = head_re.sub(lambda m: seo_head(L, "terms", html.unescape(title)) + "\n", src, count=1)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(src)
+    # robots.txt and sitemap.xml (with hreflang pairs) for Google.
+    keys = list(pages("en").keys()) + ["terms"]
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    urls = []
+    for key in keys:
+        for L in ("en", "tr"):
+            alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{page_url(a, key)}"/>'
+                           for h, a in (("en", "en"), ("tr", "tr"), ("x-default", "en")))
+            pr = "1.0" if key == "index" else ("0.8" if key in ("features", "download", "consoles") else "0.5")
+            urls.append(f"  <url>\n    <loc>{page_url(L, key)}</loc>\n    <lastmod>{UPDATED}</lastmod>\n    <priority>{pr}</priority>{alts}\n  </url>")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                + "\n".join(urls) + "\n</urlset>\n")
     print("built", ROOT)
 
 if __name__ == "__main__":
