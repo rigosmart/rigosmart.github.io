@@ -243,8 +243,8 @@ STATS = {"en": [("3+", "consoles at once"), ("8", "smart tools"), ("4", "platfor
 
 DOWNLOADS = [
   # key, file, size, EN name, EN note, TR name, TR note
-  ("mac", "Rigo.zip", "1.9 MB", "macOS", "Unzip, drag Rigo to Applications. First start: right-click Rigo, Open.",
-   "macOS", "Zip'i açın, Rigo'yu Uygulamalar'a sürükleyin. İlk açılışta: Rigo'ya sağ tık, Aç."),
+  ("mac", "Rigo.zip", "1.9 MB", "macOS", "Unzip, drag Rigo to Applications and open it. If macOS blocks the first start, follow the macOS note below.",
+   "macOS", "Zip'i açın, Rigo'yu Uygulamalar'a sürükleyip açın. macOS ilk açılışı engellerse aşağıdaki macOS notunu izleyin."),
   ("win", "Rigo-Setup.exe", "39.9 MB", "Windows installer", "Double-click and Rigo opens when setup is done. Everything it needs is included.",
    "Windows kurulum", "Çift tıklayın; kurulum bitince Rigo açılır. Gereken her şey içindedir."),
   ("winp", "Rigo-Portable.zip", "39.8 MB", "Windows portable", "No installation and no admin rights. Unzip and start Rigo.exe.",
@@ -462,6 +462,7 @@ def pages(L):
 <section class="sec band"><div class="wrap">
   <h2 class="big">{'Up and running in three steps' if en else 'Üç adımda hazır'}</h2>
   <div class="steps">{st}</div>
+  <p class="small" style="margin-top:22px">{'macOS, first start: Rigo is not yet signed by Apple, so macOS blocks it once. Open Rigo, press Done, then go to System Settings, Privacy &amp; Security, scroll down and press Open Anyway next to Rigo. On macOS 14 and earlier you can also right-click Rigo and choose Open. Rigo needs the free Python 3; if it is missing, Rigo offers to install it. Apple silicon Macs need macOS 11 or later, Intel Macs macOS 13 or later.' if en else 'macOS ilk açılış: Rigo henüz Apple tarafından imzalı değil, bu yüzden macOS bir kez engeller. Rigo’yu açın, Bitti’ye basın, sonra Sistem Ayarları, Gizlilik ve Güvenlik bölümünde aşağı inip Rigo’nun yanındaki Yine de Aç’a basın. macOS 14 ve öncesinde Rigo’ya sağ tıklayıp Aç da diyebilirsiniz. Rigo ücretsiz Python 3 ister; yoksa kurmayı kendisi önerir. Apple silikon Mac’lerde macOS 11, Intel Mac’lerde macOS 13 veya üstü gerekir.'}</p>
   <p class="small" style="margin-top:22px">{'Windows may show "Windows protected your PC": choose More info, then Run anyway. If the firewall asks, allow Rigo on private networks so it can reach the console.' if en else 'Windows "Bilgisayarınız korundu" derse: Ek bilgi, sonra Yine de çalıştır. Güvenlik duvarı sorarsa Rigo’ya özel ağlarda izin verin; konsola erişmesi için gereklidir.'}</p>
 </div></section>""")
 
