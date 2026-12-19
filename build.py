@@ -7,7 +7,7 @@ import html, os, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DEV = "Halil Altıkanat"
 MAIL = {"support": "support@rigosmart.com", "info": "info@rigosmart.com", "business": "business@rigosmart.com",
-        "marketing": "marketing@rigosmart.com", "dev": "halil@rigosmart.com"}
+        "marketing": "marketing@rigosmart.com"}
 ml = lambda k: f'<a href="mailto:{MAIL[k]}">{MAIL[k]}</a>'
 YEAR = "2026"
 VERSION = "0.6.8"
@@ -19,6 +19,7 @@ PDFS = [("English", "Rigo.Smart.Sound.Engineer.-.Manual.-.English.pdf"), ("Türk
 pdf_links = lambda: " · ".join(f'<a href="{DL}{f}">{n}</a>' for n, f in PDFS)
 PLAY_TEST = "https://play.google.com/apps/internaltest/4700717307950098555"
 CHANNEL = "https://www.youtube.com/@RIGOSMART"
+LINKEDIN = "https://www.linkedin.com/company/rigosmart/"
 SITE = "https://www.rigosmart.com"   # canonical address (https + www); used for canonical, hreflang, sitemap
 UPDATED = "2026-12-18"               # lastmod date written into sitemap.xml
 
@@ -77,7 +78,7 @@ def seo_head(L, key, title):
               "operatingSystem": "macOS, Windows, Android",
               "description": DESC["index"][L], "image": f"{SITE}/shot-console.jpg",
               "inLanguage": L, "softwareVersion": VERSION,
-              "author": {"@type": "Person", "name": DEV, "jobTitle": "Developer", "email": MAIL["dev"]},
+              "author": {"@type": "Person", "name": DEV, "jobTitle": "Developer"},
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
         out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
     return "\n".join(out)
@@ -170,10 +171,10 @@ CONSOLES = [
 T = {
  "en": {"title": "Rigo Smart Sound Engineer · Live sound console control",
         "desc": "Rigo Smart Sound Engineer controls digital mixing consoles from Mac, Windows, iPad and Android: delay tower alignment, feedback suppression, automix, line check and Smart StageMix.",
-        "foot_dev": f"Developed by {DEV}, {ml('dev')}."},
+        "foot_dev": f"Developed by {DEV}."},
  "tr": {"title": "Rigo Smart Sound Engineer · Canlı ses konsol kontrolü",
         "desc": "Rigo Smart Sound Engineer, dijital mikser konsollarını Mac, Windows, iPad ve Android'den yönetir: delay kulesi hizalama, feedback kesme, otomiks, line check ve Smart StageMix.",
-        "foot_dev": f"Geliştiren: {DEV}, {ml('dev')}."},
+        "foot_dev": f"Geliştiren: {DEV}."},
 }
 
 FEATURES = [
@@ -374,7 +375,7 @@ PRIVACY = {
  ("This website", "<p>This website is hosted on GitHub Pages. GitHub may process technical data such as your IP address to deliver and protect the site; see GitHub's privacy statement. Video pages embed YouTube in privacy-enhanced mode (youtube-nocookie.com); YouTube may store data when you play a video. Downloads are served from GitHub. The site itself sets no cookies and uses no analytics.</p>"),
  ("Children", "<p>Rigo is a professional audio tool and is not directed at children under 13.</p>"),
  ("Changes", "<p>If this policy changes, we will update this page and its date.</p>"),
- ("Contact", "<p>Developer: Halil Altıkanat (<a href=\"mailto:halil@rigosmart.com\">halil@rigosmart.com</a>). For privacy questions, write to <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a> or see the <a href=\"support.html\">Support page</a>.</p>"),
+ ("Contact", "<p>Developed by Halil Altıkanat. For privacy questions, write to <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a> or see the <a href=\"support.html\">Support page</a>.</p>"),
 ],
 "tr": [
  ("Özet", "<p>Rigo Smart Sound Engineer (\"Rigo\"), macOS, Windows ve Android için canlı ses yazılımıdır. Kendi cihazınızda ve kendi yerel ağınızda çalışır. Rigo'da kullanıcı hesabı ve analiz aracı yoktur. Ücretsiz Android sürümü Google AdMob reklamları gösterir; Rigo Pro satın alındığında reklamlar kalkar. Kişisel verilerinizi kendimiz toplamıyor ve satmıyoruz.</p>"),
@@ -395,7 +396,7 @@ PRIVACY = {
  ("Bu web sitesi", "<p>Bu site GitHub Pages üzerinde barındırılır. GitHub, siteyi sunmak ve korumak için IP adresiniz gibi teknik verileri işleyebilir; ayrıntılar GitHub'ın gizlilik bildirimindedir. Video sayfaları YouTube'u gizlilik geliştirilmiş modda (youtube-nocookie.com) gösterir; bir videoyu oynattığınızda YouTube veri saklayabilir. İndirmeler GitHub üzerinden sunulur. Sitenin kendisi çerez kullanmaz ve analiz aracı içermez.</p>"),
  ("Çocuklar", "<p>Rigo profesyonel bir ses aracıdır ve 13 yaşından küçük çocuklara yönelik değildir.</p>"),
  ("Değişiklikler", "<p>Bu politika değişirse bu sayfayı ve tarihini güncelleriz.</p>"),
- ("İletişim", "<p>Geliştirici: Halil Altıkanat (<a href=\"mailto:halil@rigosmart.com\">halil@rigosmart.com</a>). Gizlilikle ilgili sorular için <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a> adresine yazın veya <a href=\"support.html\">Destek sayfasına</a> bakın.</p>"),
+ ("İletişim", "<p>Geliştiren: Halil Altıkanat. Gizlilikle ilgili sorular için <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a> adresine yazın veya <a href=\"support.html\">Destek sayfasına</a> bakın.</p>"),
 ]}
 
 
@@ -535,10 +536,10 @@ def pages(L):
   <div><h2>{'Contact' if en else 'İletişim'}</h2>
     <p>{'Write to us with the console model, its firmware version and the Rigo version.' if en else "Konsol modelini, firmware sürümünü ve Rigo sürümünü yazarak bize ulaşın."}</p>
     <p class="mails">{'Support' if en else 'Destek'}: {ml('support')}<br>{'General questions' if en else 'Genel sorular'}: {ml('info')}<br>{'Business and partnerships' if en else 'İş birlikleri'}: {ml('business')}<br>{'Marketing and press' if en else 'Pazarlama ve basın'}: {ml('marketing')}</p>
+    <p>{'Developed by Halil Altıkanat.' if en else 'Geliştiren: Halil Altıkanat.'}</p>
     <p><a class="btn" href="mailto:{MAIL['support']}">{'Email support' if en else 'Destek ekibine yazın'}</a></p>
     <h2 style="margin-top:32px">{'Developer' if en else 'Geliştirici'}</h2>
     <p>{'Rigo is developed by Halil Altıkanat, music producer and sound engineer with over 15 years in studio mixing, live FOH and monitor mixing and broadcast audio.' if en else "Rigo'yu, stüdyo miksi, canlı FOH ve monitör miksi ile yayın sesinde 15 yılı aşkın deneyime sahip müzik prodüktörü ve ses mühendisi Halil Altıkanat geliştiriyor."}</p>
-    <p>{'Halil Altıkanat, Developer' if en else 'Halil Altıkanat, Geliştirici'}: {ml('dev')}</p>
   </div>
 </div></section>""")
     P["privacy"] = ("Privacy policy · Rigo" if en else "Gizlilik politikası · Rigo", privacy_body(L))
@@ -561,7 +562,7 @@ def page(L, key, title, body):
     foot = (fcol("Product" if en else "Ürün", [(NAV[1][1][L], fn(L, "features")), (NAV[2][1][L], fn(L, "consoles")), (dl, fn(L, "download"))]) +
             fcol("Resources" if en else "Kaynaklar", [(NAV[4][1][L], fn(L, "manual")), (NAV[3][1][L], fn(L, "videos")), (NAV[5][1][L], fn(L, "support")), ("Privacy" if en else "Gizlilik", fn(L, "privacy")), ("Terms" if en else "Şartlar", fn(L, "terms"))]) +
             fcol("Contact" if en else "İletişim", [(MAIL[k], "mailto:" + MAIL[k]) for k in ("support", "info", "business", "marketing")]) +
-            fcol("Follow" if en else "Takip", [("YouTube", CHANNEL)]))
+            fcol("Follow" if en else "Takip", [("YouTube", CHANNEL), ("LinkedIn", LINKEDIN)]))
     return f"""<!doctype html>
 <html lang="{L}">
 <head>
