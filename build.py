@@ -14,6 +14,9 @@ VERSION = "0.6.8"
 REPO = "https://github.com/rigosmart/www.rigosmart.com"
 REL = REPO + "/releases/latest"
 DL = REL + "/download/"
+PDFS = [("English", "Rigo.Smart.Sound.Engineer.-.Manual.-.English.pdf"), ("Türkçe", "Rigo.Smart.Sound.Engineer.-.Manual.-.Turkce.pdf"),
+        ("Español", "Rigo.Smart.Sound.Engineer.-.Manual.-.Espanol.pdf"), ("中文", "Rigo.Smart.Sound.Engineer.-.Manual.-.pdf")]
+pdf_links = lambda: " · ".join(f'<a href="{DL}{f}">{n}</a>' for n, f in PDFS)
 PLAY_TEST = "https://play.google.com/apps/internaltest/4700717307950098555"
 CHANNEL = "https://www.youtube.com/@RIGOSMART"
 SITE = "https://www.rigosmart.com"   # canonical address (https + www); used for canonical, hreflang, sitemap
@@ -367,11 +370,11 @@ PRIVACY = {
   "<li><b>Microphone</b>: for the listening features above. You can deny it; console control still works.</li>"
   "<li><b>Notifications and foreground service</b>: to show that Rigo is running and keep the console connection open while the screen is off.</li><li><b>Advertising ID</b>: used by Google AdMob in the free version to show ads.</li>"
   "</ul>"),
- ("Information you send us", "<p>If you contact us (for example through a GitHub issue or by email) we receive what you choose to send, such as your message, your email address or a support report. We use it only to answer you and to fix problems, and we do not share it with anyone else.</p>"),
+ ("Information you send us", "<p>If you contact us (for example by email to support@rigosmart.com) we receive what you choose to send, such as your message, your email address or a support report. We use it only to answer you and to fix problems, and we do not share it with anyone else.</p>"),
  ("This website", "<p>This website is hosted on GitHub Pages. GitHub may process technical data such as your IP address to deliver and protect the site; see GitHub's privacy statement. Video pages embed YouTube in privacy-enhanced mode (youtube-nocookie.com); YouTube may store data when you play a video. Downloads are served from GitHub. The site itself sets no cookies and uses no analytics.</p>"),
  ("Children", "<p>Rigo is a professional audio tool and is not directed at children under 13.</p>"),
  ("Changes", "<p>If this policy changes, we will update this page and its date.</p>"),
- ("Contact", "<p>Developer: Halil Altıkanat (<a href=\"mailto:halil@rigosmart.com\">halil@rigosmart.com</a>). For privacy questions, write to <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a>, see the <a href=\"support.html\">Support page</a> or open an issue on GitHub.</p>"),
+ ("Contact", "<p>Developer: Halil Altıkanat (<a href=\"mailto:halil@rigosmart.com\">halil@rigosmart.com</a>). For privacy questions, write to <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a> or see the <a href=\"support.html\">Support page</a>.</p>"),
 ],
 "tr": [
  ("Özet", "<p>Rigo Smart Sound Engineer (\"Rigo\"), macOS, Windows ve Android için canlı ses yazılımıdır. Kendi cihazınızda ve kendi yerel ağınızda çalışır. Rigo'da kullanıcı hesabı ve analiz aracı yoktur. Ücretsiz Android sürümü Google AdMob reklamları gösterir; Rigo Pro satın alındığında reklamlar kalkar. Kişisel verilerinizi kendimiz toplamıyor ve satmıyoruz.</p>"),
@@ -388,11 +391,11 @@ PRIVACY = {
   "<li><b>Mikrofon</b>: yukarıdaki dinleme özellikleri için. İzni vermeyebilirsiniz; konsol kontrolü yine çalışır.</li>"
   "<li><b>Bildirimler ve ön plan hizmeti</b>: Rigo'nun çalıştığını göstermek ve ekran kapalıyken konsol bağlantısını açık tutmak için.</li><li><b>Reklam kimliği</b>: ücretsiz sürümde Google AdMob'un reklam göstermesi için kullanılır.</li>"
   "</ul>"),
- ("Bize gönderdiğiniz bilgiler", "<p>Bizimle iletişime geçerseniz (örneğin GitHub issue veya e-posta ile) göndermeyi seçtiğiniz bilgileri, yani mesajınızı, e-posta adresinizi veya destek raporunu alırız. Bunları yalnızca size yanıt vermek ve sorunları düzeltmek için kullanır, kimseyle paylaşmayız.</p>"),
+ ("Bize gönderdiğiniz bilgiler", "<p>Bizimle iletişime geçerseniz (örneğin support@rigosmart.com adresine e-posta ile) göndermeyi seçtiğiniz bilgileri, yani mesajınızı, e-posta adresinizi veya destek raporunu alırız. Bunları yalnızca size yanıt vermek ve sorunları düzeltmek için kullanır, kimseyle paylaşmayız.</p>"),
  ("Bu web sitesi", "<p>Bu site GitHub Pages üzerinde barındırılır. GitHub, siteyi sunmak ve korumak için IP adresiniz gibi teknik verileri işleyebilir; ayrıntılar GitHub'ın gizlilik bildirimindedir. Video sayfaları YouTube'u gizlilik geliştirilmiş modda (youtube-nocookie.com) gösterir; bir videoyu oynattığınızda YouTube veri saklayabilir. İndirmeler GitHub üzerinden sunulur. Sitenin kendisi çerez kullanmaz ve analiz aracı içermez.</p>"),
  ("Çocuklar", "<p>Rigo profesyonel bir ses aracıdır ve 13 yaşından küçük çocuklara yönelik değildir.</p>"),
  ("Değişiklikler", "<p>Bu politika değişirse bu sayfayı ve tarihini güncelleriz.</p>"),
- ("İletişim", "<p>Geliştirici: Halil Altıkanat (<a href=\"mailto:halil@rigosmart.com\">halil@rigosmart.com</a>). Gizlilikle ilgili sorular için <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a> adresine yazın, <a href=\"support.html\">Destek sayfasına</a> bakın veya GitHub'da bir issue açın.</p>"),
+ ("İletişim", "<p>Geliştirici: Halil Altıkanat (<a href=\"mailto:halil@rigosmart.com\">halil@rigosmart.com</a>). Gizlilikle ilgili sorular için <a href=\"mailto:support@rigosmart.com\">support@rigosmart.com</a> adresine yazın veya <a href=\"support.html\">Destek sayfasına</a> bakın.</p>"),
 ]}
 
 
@@ -460,7 +463,7 @@ def pages(L):
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
   {download_cards(L)}
-  <p class="small" style="margin-top:18px"><a href="{REL}">{'All files and PDF manuals (English, Turkish, Spanish, Chinese)' if en else 'Tüm dosyalar ve PDF kılavuzlar (İngilizce, Türkçe, İspanyolca, Çince)'}</a></p>
+  <p class="small" style="margin-top:18px">{'PDF manuals' if en else 'PDF kılavuzlar'}: {pdf_links()}</p>
 </div></section>
 <section class="sec band"><div class="wrap">
   <h2 class="big">{'Up and running in three steps' if en else 'Üç adımda hazır'}</h2>
@@ -494,7 +497,8 @@ def pages(L):
   <p class="kicker">{'Manual' if en else 'Kılavuz'}</p>
   <h1>{h1}</h1>
   <p>{intro}</p>
-  <p class="cta"><a class="btn" href="{REL}">{pdf}</a></p>
+  <p class="cta"><a class="btn" href="{DL}{PDFS[0 if en else 1][1]}">{pdf}</a></p>
+  <p class="small">{'Other languages' if en else 'Diğer diller'}: {pdf_links()}</p>
   <ol class="toc">{toc}</ol>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap narrow">{body}</div></section>""")
@@ -531,8 +535,7 @@ def pages(L):
   <div><h2>{'Contact' if en else 'İletişim'}</h2>
     <p>{'Write to us with the console model, its firmware version and the Rigo version.' if en else "Konsol modelini, firmware sürümünü ve Rigo sürümünü yazarak bize ulaşın."}</p>
     <p class="mails">{'Support' if en else 'Destek'}: {ml('support')}<br>{'General questions' if en else 'Genel sorular'}: {ml('info')}<br>{'Business and partnerships' if en else 'İş birlikleri'}: {ml('business')}<br>{'Marketing and press' if en else 'Pazarlama ve basın'}: {ml('marketing')}</p>
-    <p>{'You can also open an issue on GitHub.' if en else "GitHub'da bir issue da açabilirsiniz."}</p>
-    <p><a class="btn" href="{REPO}/issues">{'Open an issue' if en else 'Issue açın'}</a></p>
+    <p><a class="btn" href="mailto:{MAIL['support']}">{'Email support' if en else 'Destek ekibine yazın'}</a></p>
     <h2 style="margin-top:32px">{'Developer' if en else 'Geliştirici'}</h2>
     <p>{'Rigo is developed by Halil Altıkanat, music producer and sound engineer with over 15 years in studio mixing, live FOH and monitor mixing and broadcast audio.' if en else "Rigo'yu, stüdyo miksi, canlı FOH ve monitör miksi ile yayın sesinde 15 yılı aşkın deneyime sahip müzik prodüktörü ve ses mühendisi Halil Altıkanat geliştiriyor."}</p>
     <p>{'Halil Altıkanat, Developer' if en else 'Halil Altıkanat, Geliştirici'}: {ml('dev')}</p>
@@ -558,7 +561,7 @@ def page(L, key, title, body):
     foot = (fcol("Product" if en else "Ürün", [(NAV[1][1][L], fn(L, "features")), (NAV[2][1][L], fn(L, "consoles")), (dl, fn(L, "download"))]) +
             fcol("Resources" if en else "Kaynaklar", [(NAV[4][1][L], fn(L, "manual")), (NAV[3][1][L], fn(L, "videos")), (NAV[5][1][L], fn(L, "support")), ("Privacy" if en else "Gizlilik", fn(L, "privacy")), ("Terms" if en else "Şartlar", fn(L, "terms"))]) +
             fcol("Contact" if en else "İletişim", [(MAIL[k], "mailto:" + MAIL[k]) for k in ("support", "info", "business", "marketing")]) +
-            fcol("Follow" if en else "Takip", [("YouTube", CHANNEL), ("GitHub", REPO)]))
+            fcol("Follow" if en else "Takip", [("YouTube", CHANNEL)]))
     return f"""<!doctype html>
 <html lang="{L}">
 <head>
